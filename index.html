@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 9 Health Education — Unit 1 Exam</title>
+    <style>
+        /* CSS Variables for Academic Theme */
+        :root {
+            --primary-red: #9e0000;
+            --light-red: #fcf0f0;
+            --dark-red: #5e0000;
+            --text-color: #333333;
+            --bg-color: #f4f4f9;
+            --border-color: #dddddd;
+            --font-family: 'Times New Roman', Times, serif;
+        }
+
+        /* Global Reset & Typography */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* Layout & Containers */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-top: 10px solid var(--primary-red);
+            padding: 40px 50px;
+            position: relative;
+        }
+
+        /* Header Styles */
+        .school-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary-red);
+            padding-bottom: 20px;
+        }
+
+        .school-header h1 {
+            color: var(--primary-red);
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .school-header h2 {
+            font-size: 16px;
+            color: #555;
+            font-weight: normal;
+        }
+
+        .bench-mark {
+            display: inline-block;
+            background-color: var(--light-red);
+            color: var(--primary-red);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Timer (Sticky) */
+        .timer-bar {
+            position: sticky;
+            top: 0;
+            background: var(--primary-red);
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timer-icon {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        /* Candidate Details Grid */
+        .candidate-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            background: var(--light-red);
+            padding: 20px;
+            border: 1px solid var(--primary-red);
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            color: var(--primary-red);
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .input-group input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            font-family: var(--font-family);
+            font-size: 16px;
+        }
+
+        /* Instructions & Tables */
+        .instructions {
+            background: #fffdfd;
+            border-left: 5px solid var(--primary-red);
+            padding: 15px 20px;
+            margin-bottom: 30px;
+        }
+        
+        .instructions h3 {
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+        }
+
+        table.custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        table.custom-table th, table.custom-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+
+        table.custom-table th {
+            background-color: var(--primary-red);
+            color: white;
+            font-weight: bold;
+        }
+
+        table.custom-table tr:nth-child(even) {
+            background-color: var(--light-red);
+        }
+
+        /* Section Styling */
+        .section-box {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .section-box:last-child {
+            border-bottom: none;
+        }
+
+        .section-header {
+            background-color: var(--primary-red);
+            color: white;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reading-text {
+            background: #fafafa;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* Question Items */
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .options input[type="radio"] {
+            position: absolute;
+            left: 0;
+            top: 3px;
+        }
+
+        /* Custom Inputs & Selects */
+        select, input[type="text"].inline-input {
+            padding: 5px 10px;
+            border: 1px solid var(--primary-red);
+            font-family: var(--font-family);
+            font-size: 16px;
+            background: white;
+            color: var(--text-color);
+            border-radius: 3px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            font-family: var(--font-family);
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        /* Word Bank Box */
+        .word-bank {
+            border: 2px solid var(--primary-red);
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--dark-red);
+            background: var(--light-red);
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        /* Buttons */
+        .btn {
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            font-family: var(--font-family);
+            cursor: pointer;
+            transition: background 0.3s;
+            display: inline-block;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-red);
+        }
+
+        .btn-center {
+            display: block;
+            margin: 40px auto 0;
+            width: 250px;
+        }
+
+        .btn-success {
+            background-color: #2e7d32;
+        }
+        .btn-success:hover {
+            background-color: #1b5e20;
+        }
+
+        /* Intro Screen */
+        #intro-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .intro-box {
+            background: white;
+            padding: 40px;
+            max-width: 500px;
+            text-align: center;
+            border-top: 8px solid var(--primary-red);
+            border-radius: 5px;
+        }
+
+        /* Results Report Area */
+        #report-area {
+            display: none;
+        }
+
+        .report-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .score-box {
+            background: var(--light-red);
+            border: 2px solid var(--primary-red);
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        
+        .status-correct { color: green; font-weight: bold;}
+        .status-incorrect { color: var(--primary-red); font-weight: bold;}
+        .status-manual { color: #f57c00; font-weight: bold;}
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .candidate-details {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 20px;
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Intro / Start Screen -->
+    <div id="intro-screen">
+        <div class="intro-box">
+            <h1 style="color:var(--primary-red); margin-bottom: 10px;">GRADE 9 HEALTH EDUCATION</h1>
+            <p style="margin-bottom: 20px;">Unit 1: Ages & Development<br>PET–FCE Inspired Competitive Test</p>
+            <p style="font-size: 14px; margin-bottom: 20px;">Please enter your details to begin the 45-minute examination.</p>
+            
+            <div style="text-align: left; margin-bottom: 20px;">
+                <label style="font-weight:bold; font-size:14px;">Candidate Name:</label>
+                <input type="text" id="start-name" style="width:100%; padding:8px; margin-bottom:10px; font-family: var(--font-family);" placeholder="Full Name">
+                
+                <label style="font-weight:bold; font-size:14px;">Class / Section:</label>
+                <input type="text" id="start-class" style="width:100%; padding:8px; margin-bottom:10px; font-family: var(--font-family);" placeholder="e.g. 9A">
+                
+                <label style="font-weight:bold; font-size:14px;">Candidate No.:</label>
+                <input type="text" id="start-no" style="width:100%; padding:8px; font-family: var(--font-family);" placeholder="ID Number">
+            </div>
+
+            <button class="btn" onclick="startExam()">Start Examination</button>
+        </div>
+    </div>
+
+    <!-- Sticky Timer -->
+    <div class="timer-bar" id="timer-bar" style="display: none;">
+        <svg class="timer-icon" viewBox="0 0 24 24">
+            <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"></path>
+            <path d="M13 7h-2v6l4.243 4.243 1.414-1.415L13 12.243z"></path>
+        </svg>
+        <span id="time-display">45:00</span>
+    </div>
+
+    <!-- Main Exam Container -->
+    <div class="container" id="exam-container" style="display: none;">
+        
+        <div class="school-header">
+            <h1>Grade 9 Health Education</h1>
+            <h2>Unit 1: Ages & Development</h2>
+            <div class="bench-mark">Candidate selection benchmark: 80% = 40/50 Marks</div>
+        </div>
+
+        <!-- Read-only details mapped from intro screen -->
+        <div class="candidate-details">
+            <div class="input-group">
+                <label>Candidate Name:</label>
+                <input type="text" id="disp-name" readonly>
+            </div>
+            <div class="input-group">
+                <label>Class/Section:</label>
+                <input type="text" id="disp-class" readonly>
+            </div>
+            <div class="input-group">
+                <label>Candidate No.:</label>
+                <input type="text" id="disp-no" readonly>
+            </div>
+            <div class="input-group">
+                <label>Date:</label>
+                <input type="text" id="disp-date" readonly>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>General Instructions</h3>
+            <ul>
+                <li>Answer all questions. Write clearly in English unless Thai terms are requested.</li>
+                <li>This paper blends PET Reading/Writing item types with FCE-style Use of English and longer reasoning tasks.</li>
+                <li>No dictionaries, phones, or notes. Choose the best answer where options are given.</li>
+                <li>Marks are shown for each part. Manage your time carefully.</li>
+            </ul>
+        </div>
+
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th colspan="4" style="text-align:center; font-size:18px;">TEST STRUCTURE</th>
+                </tr>
+                <tr>
+                    <th>Section</th>
+                    <th>Cambridge-style task type</th>
+                    <th>Focus</th>
+                    <th>Marks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>A</td><td>PET-style Multiple Choice Reading</td><td>Life stages & development</td><td>10</td></tr>
+                <tr><td>B</td><td>PET Matching / Gapped Text</td><td>Vaccination schedule</td><td>10</td></tr>
+                <tr><td>C</td><td>FCE Use of English: Word Formation + Open Cloze</td><td>Health vocabulary & grammar</td><td>10</td></tr>
+                <tr><td>D</td><td>Integrated Reading: True/False/Not Given + Short Answers</td><td>Immunization & healthy habits</td><td>10</td></tr>
+                <tr><td>E</td><td>FCE-style Guided Writing</td><td>Advice / explanation writing</td><td>10</td></tr>
+            </tbody>
+        </table>
+
+        <form id="exam-form">
+            <!-- SECTION A -->
+            <div class="section-box">
+                <div class="section-header">
+                    <span>SECTION A — READING: MULTIPLE CHOICE</span>
+                    <span>10 marks</span>
+                </div>
+                <p><em>PET-style reading comprehension • Choose A, B, C or D.</em></p>
+                
+                <div class="reading-text">
+                    Human development is a lifelong process. Each stage brings changes in physical, mental, emotional, social and intellectual growth. In infancy, rapid growth, brain development and attachment to caregivers are central. Preschool children develop coordination, independence and curiosity. School-age children grow steadily, build peer friendships and focus more strongly on learning. Adolescence is marked by puberty, rapid body changes, hormones, mood swings, self-identity and strong peer influence. In adulthood, health is usually stable, responsibilities increase and problem-solving becomes more complex. In old age, body systems may decline, sensory loss may occur, and many people focus on family, reflection and passing wisdom to younger generations.
+                </div>
+
+                <div class="question" id="q1-container">
+                    <div class="question-text"><span>1.</span> According to the text, development is best described as…</div>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="A"> A. a change that happens only during childhood.</label>
+                        <label><input type="radio" name="q1" value="B"> B. a lifelong process across several domains.</label>
+                        <label><input type="radio" name="q1" value="C"> C. a physical process with no social meaning.</label>
+                        <label><input type="radio" name="q1" value="D"> D. a fixed pattern that never changes.</label>
+                    </div>
+                </div>
+
+                <div class="question" id="q2-container">
+                    <div class="question-text"><span>2.</span> Which life stage is most strongly associated with puberty and identity search?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="A"> A. Preschool age</label>
+                        <label><input type="radio" name="q2" value="B"> B. School age</label>
+                        <label><input type="radio" name="q2" value="C"> C. Adolescence</label>
+                        <label><input type="radio" name="q2" value="D"> D. Old age</label>
+                    </div>
+                </div>
+
+                <div class="question" id="q3-container">
+                    <div class="question-text"><span>3.</span> In infancy, attachment is mainly connected with…</div>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="A"> A. teachers.</label>
+                        <label><input type="radio" name="q3" value="B"> B. peer groups.</label>
+                        <label><input type="radio" name="q3" value="C"> C. caregivers.</label>
+                        <label><input type="radio" name="q3" value="D"> D. employers.</label>
+                    </div>
+                </div>
+
+                <div class="question" id="q4-container">
+                    <div class="question-text"><span>4.</span> Which pair is correctly matched?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="A"> A. Preschool — complex work responsibilities</label>
+                        <label><input type="radio" name="q4" value="B"> B. School age — permanent teeth and peer friendships</label>
+                        <label><input type="radio" name="q4" value="C"> C. Old age — rapid height increase from puberty</label>
+                        <label><input type="radio" name="q4" value="D"> D. Adulthood — babbling and crawling</label>
+                    </div>
+                </div>
+
+                <div class="question" id="q5-container">
+                    <div class="question-text"><span>5.</span> What does the phrase “passing wisdom” most nearly mean?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="A"> A. keeping secrets from children</label>
+                        <label><input type="radio" name="q5" value="B"> B. sharing life experience with younger people</label>
+                        <label><input type="radio" name="q5" value="C"> C. losing memory permanently</label>
+                        <label><input type="radio" name="q5" value="D"> D. avoiding family communication</label>
+                    </div>
+                </div>
+
+                <hr style="border:0; border-top:1px solid #ccc; margin: 20px 0;">
+
+                <p style="font-weight:bold; margin-bottom:15px;">Instructions: Select the life stage (A–F) that best matches each description below.</p>
+                <div class="word-bank">
+                    A. Infancy &nbsp;|&nbsp; B. Preschool &nbsp;|&nbsp; C. School Age &nbsp;|&nbsp; D. Adolescence &nbsp;|&nbsp; E. Adulthood &nbsp;|&nbsp; F. Old Age
+                </div>
+
+                <table class="custom-table" style="width: 100%; border:none;">
+                    <tr>
+                        <td style="border:none; width: 70%;">6. Strongest peer influence and desire for acceptance</td>
+                        <td style="border:none;"><select name="q6"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></td>
+                    </tr>
+                    <tr>
+                        <td style="border:none;">7. System decline, frailty and sensory loss</td>
+                        <td style="border:none;"><select name="q7"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></td>
+                    </tr>
+                    <tr>
+                        <td style="border:none;">8. Counting, drawing and group play</td>
+                        <td style="border:none;"><select name="q8"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></td>
+                    </tr>
+                    <tr>
+                        <td style="border:none;">9. Stable health, career and family responsibilities</td>
+                        <td style="border:none;"><select name="q9"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></td>
+                    </tr>
+                    <tr>
+                        <td style="border:none;">10. Basic emotions and babbling</td>
+                        <td style="border:none;"><select name="q10"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- SECTION B -->
+            <div class="section-box">
+                <div class="section-header">
+                    <span>SECTION B — READING: MATCHING & GAPPED TEXT</span>
+                    <span>10 marks</span>
+                </div>
+                <p><em>PET-style matching with health schedule information.</em></p>
+                
+                <p style="font-weight:bold; margin-top:15px;">Instructions: Match each vaccine abbreviation with the best meaning or purpose.</p>
+                <div style="background: #fafafa; padding: 15px; border: 1px solid #ccc; margin: 15px 0;">
+                    <p>A. Protects against measles, mumps and rubella</p>
+                    <p>B. Protects the liver from hepatitis B virus</p>
+                    <p>C. Protects against tuberculosis</p>
+                    <p>D. Protects against Japanese encephalitis</p>
+                    <p>E. Protects against diphtheria, pertussis and tetanus</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px;">
+                    <div>11. BCG <select name="q11" style="margin-left: 10px;"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
+                    <div>12. HBV <select name="q12" style="margin-left: 10px;"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
+                    <div>13. DPT / DTaP <select name="q13" style="margin-left: 10px;"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
+                    <div>14. MMR <select name="q14" style="margin-left: 10px;"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
+                    <div>15. JE <select name="q15" style="margin-left: 10px;"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></div>
+                </div>
+
+                <p style="font-weight:bold; margin-top:30px; margin-bottom:15px;">Instructions: Complete the vaccination schedule using the best option from the box. There are two extra options.</p>
+                <div class="word-bank">
+                    BCG and HBV &nbsp;|&nbsp; MMR &nbsp;|&nbsp; JE1 &nbsp;|&nbsp; DPT5 and OPV5 &nbsp;|&nbsp; Typhoid &nbsp;|&nbsp; HPV &nbsp;|&nbsp; RSV
+                </div>
+
+                <div style="line-height: 2.5;">
+                    16. Newborn babies should receive <select name="q16"><option value=""></option><option value="BCG and HBV">BCG and HBV</option><option value="MMR">MMR</option><option value="JE1">JE1</option><option value="DPT5 and OPV5">DPT5 and OPV5</option><option value="Typhoid">Typhoid</option><option value="HPV">HPV</option><option value="RSV">RSV</option></select>.<br>
+                    17. At 9–10 months, children receive <select name="q17"><option value=""></option><option value="BCG and HBV">BCG and HBV</option><option value="MMR">MMR</option><option value="JE1">JE1</option><option value="DPT5 and OPV5">DPT5 and OPV5</option><option value="Typhoid">Typhoid</option><option value="HPV">HPV</option><option value="RSV">RSV</option></select>.<br>
+                    18. At 1 year, children receive <select name="q18"><option value=""></option><option value="BCG and HBV">BCG and HBV</option><option value="MMR">MMR</option><option value="JE1">JE1</option><option value="DPT5 and OPV5">DPT5 and OPV5</option><option value="Typhoid">Typhoid</option><option value="HPV">HPV</option><option value="RSV">RSV</option></select>.<br>
+                    19. At 4 years, children receive <select name="q19"><option value=""></option><option value="BCG and HBV">BCG and HBV</option><option value="MMR">MMR</option><option value="JE1">JE1</option><option value="DPT5 and OPV5">DPT5 and OPV5</option><option value="Typhoid">Typhoid</option><option value="HPV">HPV</option><option value="RSV">RSV</option></select>.<br>
+                    20. At 5 years, children receive <select name="q20"><option value=""></option><option value="BCG and HBV">BCG and HBV</option><option value="MMR">MMR</option><option value="JE1">JE1</option><option value="DPT5 and OPV5">DPT5 and OPV5</option><option value="Typhoid">Typhoid</option><option value="HPV">HPV</option><option value="RSV">RSV</option></select>.
+                </div>
+            </div>
+
+            <!-- SECTION C -->
+            <div class="section-box">
+                <div class="section-header">
+                    <span>SECTION C — USE OF ENGLISH</span>
+                    <span>10 marks</span>
+                </div>
+                <p><em>FCE-inspired word formation and open cloze.</em></p>
+                
+                <p style="font-weight:bold; margin-top:15px; margin-bottom:15px;">Instructions: For Questions 21–25, use the word in CAPITALS to form a word that fits the sentence.</p>
+                
+                <div style="line-height: 2.5;">
+                    21. Healthy development includes physical, mental, social, emotional and <input type="text" name="q21" class="inline-input" style="width: 150px;"> growth. <b>(INTELLECT)</b><br>
+                    22. Vaccines help build <input type="text" name="q22" class="inline-input" style="width: 150px;"> against serious diseases. <b>(IMMUNE)</b><br>
+                    23. Adolescents may experience emotional <input type="text" name="q23" class="inline-input" style="width: 150px;"> during puberty. <b>(CHANGE)</b><br>
+                    24. Regular exercise supports brain and hormonal <input type="text" name="q24" class="inline-input" style="width: 150px;">. <b>(DEVELOP)</b><br>
+                    25. Good communication can reduce stress and improve <input type="text" name="q25" class="inline-input" style="width: 150px;">. <b>(HAPPY)</b>
+                </div>
+
+                <p style="font-weight:bold; margin-top:30px; margin-bottom:15px;">Instructions: For Questions 26–30, write ONE word in each gap.</p>
+                
+                <div class="reading-text" style="line-height: 2; font-style: normal;">
+                    Adolescence is a time (26) <input type="text" name="q26" class="inline-input" style="width:80px;"> rapid change. Teenagers need enough sleep, balanced food, exercise and support from trusted adults. Vaccines are also important because they protect individuals (27) <input type="text" name="q27" class="inline-input" style="width:80px;"> communities. Some vaccines are given at birth, while others are given later (28) <input type="text" name="q28" class="inline-input" style="width:80px;"> life. For example, adults may need a tetanus booster every ten years, and older people may need vaccines (29) <input type="text" name="q29" class="inline-input" style="width:80px;"> flu, pneumococcal disease, shingles and RSV. Healthy choices today can support health (30) <input type="text" name="q30" class="inline-input" style="width:80px;"> a lifetime.
+                </div>
+            </div>
+
+            <!-- SECTION D -->
+            <div class="section-box">
+                <div class="section-header">
+                    <span>SECTION D — INTEGRATED READING</span>
+                    <span>10 marks</span>
+                </div>
+                <p><em>True/False/Not Given and short-response health reasoning.</em></p>
+
+                <div class="reading-text">
+                    Immunization across the lifespan means that protection does not stop after childhood. Newborns may receive BCG and a birth dose of hepatitis B vaccine. Infants and young children commonly receive vaccines such as DPT/DTaP, polio vaccine, MMR, rotavirus, PCV and influenza. Adolescents may need boosters such as Tdap/Td and vaccines such as HPV, meningococcal, hepatitis catch-up and COVID-19 as recommended. Adults may need boosters and catch-up vaccines. Older adults may require influenza, pneumococcal, shingles and RSV vaccines because severe respiratory illness and aging lungs can be greater concerns in later life.
+                </div>
+
+                <p style="font-weight:bold; margin-bottom:15px;">Instructions: Questions 31–35: Write T for True, F for False or NG for Not Given.</p>
+                <table class="custom-table" style="width: 100%; border:none; margin-bottom: 30px;">
+                    <tr>
+                        <td style="border:none; width: 70%;">31. Immunization is only necessary in infancy.</td>
+                        <td style="border:none;"><select name="q31"><option value=""></option><option value="T">True (T)</option><option value="F">False (F)</option><option value="NG">Not Given (NG)</option></select></td>
+                    </tr>
+                    <tr>
+                        <td style="border:none;">32. BCG may be given at birth.</td>
+                        <td style="border:none;"><select name="q32"><option value=""></option><option value="T">True (T)</option><option value="F">False (F)</option><option value="NG">Not Given (NG)</option></select></td>
+                    </tr>
+                    <tr>
+                        <td style="border:none;">33. HPV vaccine is mentioned for adolescents.</td>
+                        <td style="border:none;"><select name="q33"><option value=""></option><option value="T">True (T)</option><option value="F">False (F)</option><option value="NG">Not Given (NG)</option></select></td>
+                    </tr>
+                    <tr>
+                        <td style="border:none;">34. The text says every vaccine is painful.</td>
+                        <td style="border:none;"><select name="q34"><option value=""></option><option value="T">True (T)</option><option value="F">False (F)</option><option value="NG">Not Given (NG)</option></select></td>
+                    </tr>
+                    <tr>
+                        <td style="border:none;">35. Older adults may need influenza and pneumococcal vaccines.</td>
+                        <td style="border:none;"><select name="q35"><option value=""></option><option value="T">True (T)</option><option value="F">False (F)</option><option value="NG">Not Given (NG)</option></select></td>
+                    </tr>
+                </table>
+
+                <p style="font-weight:bold; margin-bottom:15px;">Instructions: Questions 36–40: Answer briefly in 8–20 words. <span style="font-weight:normal; color:#666;">(Manual Grading)</span></p>
+                
+                <div style="margin-bottom: 15px;">
+                    <label style="display:block; margin-bottom:5px;">36. Why is early childhood a critical period for vaccination?</label>
+                    <textarea name="q36" rows="2"></textarea>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display:block; margin-bottom:5px;">37. Name two healthy habits recommended for adolescents.</label>
+                    <textarea name="q37" rows="2"></textarea>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display:block; margin-bottom:5px;">38. How can families or schools support healthy growth?</label>
+                    <textarea name="q38" rows="2"></textarea>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display:block; margin-bottom:5px;">39. Why might vaccine boosters be needed later in life?</label>
+                    <textarea name="q39" rows="2"></textarea>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display:block; margin-bottom:5px;">40. Explain one link between social health and emotional health in adolescence.</label>
+                    <textarea name="q40" rows="2"></textarea>
+                </div>
+
+            </div>
+
+            <!-- SECTION E -->
+            <div class="section-box">
+                <div class="section-header">
+                    <span>SECTION E — WRITING</span>
+                    <span>10 marks</span>
+                </div>
+                <p><em>FCE-style guided writing • Choose ONE task. Write 100–120 words. Use clear paragraphs, health vocabulary and examples from Unit 1. <span style="color:#666;">(Manual Grading)</span></em></p>
+                
+                <div style="margin-top: 20px;">
+                    <label style="font-weight:bold;">Select your task:</label>
+                    <select name="writingTaskChoice" style="margin-left: 10px; margin-bottom: 20px;">
+                        <option value="A">Task A: Article - "Healthy Choices in Adolescence"</option>
+                        <option value="B">Task B: Email - Importance of vaccines and life stages</option>
+                    </select>
+                </div>
+
+                <div style="background: #fafafa; padding: 15px; border-left: 4px solid var(--primary-red); margin-bottom: 20px;">
+                    <p><b>Task A Prompt:</b> Your school health club wants advice for Grade 9 students. Write an article called “Healthy Choices in Adolescence”. Include: (1) body changes, (2) emotional/social changes, and (3) two healthy habits.</p>
+                    <hr style="margin: 10px 0; border: 0; border-top: 1px solid #ddd;">
+                    <p><b>Task B Prompt:</b> Write an email to a younger student explaining why vaccines and understanding life stages are important. Include: (1) one vaccine example, (2) one life-stage example, and (3) one supportive action families or schools can take.</p>
+                </div>
+
+                <textarea name="writingResponse" rows="8" placeholder="Begin writing your response here..."></textarea>
+            </div>
+
+            <button type="button" class="btn btn-center" onclick="submitExam()">Submit Examination</button>
+        </form>
+
+    </div>
+
+    <!-- Post-Exam Report Area -->
+    <div class="container" id="report-area">
+        <div class="school-header">
+            <h1>EXAMINATION REPORT</h1>
+            <h2>Grade 9 Health Education — Unit 1</h2>
+        </div>
+        
+        <div class="candidate-details" id="report-candidate-details">
+            <!-- Populated via JS -->
+        </div>
+
+        <div class="score-box">
+            Automatic Grade: <span id="auto-score" style="color:var(--primary-red);">0</span> / 35<br>
+            <span style="font-size:16px; color:#555; font-weight:normal;">+ 15 Marks Pending Manual Review (Questions 36-40 & Writing)</span>
+        </div>
+
+        <div style="text-align:center; margin-bottom: 40px;">
+            <button class="btn btn-success" onclick="exportToWord('word-export-content', 'Grade9_Health_Exam_Report')">
+                <svg viewBox="0 0 24 24" style="width:20px; height:20px; fill:white; vertical-align:middle; margin-right:8px;">
+                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                </svg>
+                Download Report as Word Doc
+            </button>
+        </div>
+
+        <!-- Hidden container that formats the HTML exclusively for the Word Document Export -->
+        <div id="word-export-content" style="display:none;">
+            <!-- Generated via JS -->
+        </div>
+
+        <div id="visual-report" style="margin-top: 30px;">
+            <h3>Detailed Item Analysis</h3>
+            <p style="margin-bottom:20px; font-size:14px; color:#666;">(A downloadable Word format of this data is available via the button above.)</p>
+            <div id="visual-table-container"></div>
+        </div>
+    </div>
+
+<script>
+    // Configuration & State
+    let timerInterval;
+    let timeRemaining = 45 * 60; // 45 minutes in seconds
+    const answerKey = {
+        q1: "B", q2: "C", q3: "C", q4: "B", q5: "B",
+        q6: "D", q7: "F", q8: "B", q9: "E", q10: "A",
+        q11: "C", q12: "B", q13: "E", q14: "A", q15: "D",
+        q16: "BCG and HBV", q17: "MMR", q18: "JE1", q19: "DPT5 and OPV5", q20: "Typhoid",
+        q21: ["intellectual"],
+        q22: ["immunity"],
+        q23: ["changes", "changeability"],
+        q24: ["development"],
+        q25: ["happiness"],
+        q26: ["of"],
+        q27: ["and"],
+        q28: ["in"],
+        q29: ["against", "for"],
+        q30: ["for"],
+        q31: "F", q32: "T", q33: "T", q34: "NG", q35: "T"
+    };
+
+    function startExam() {
+        const name = document.getElementById('start-name').value.trim();
+        const cls = document.getElementById('start-class').value.trim();
+        const no = document.getElementById('start-no').value.trim();
+
+        if (!name) {
+            alert("Please enter your name to begin.");
+            return;
+        }
+
+        // Set display fields
+        document.getElementById('disp-name').value = name;
+        document.getElementById('disp-class').value = cls;
+        document.getElementById('disp-no').value = no;
+        
+        const today = new Date();
+        document.getElementById('disp-date').value = today.toLocaleDateString();
+
+        // Switch screens
+        document.getElementById('intro-screen').style.display = 'none';
+        document.getElementById('exam-container').style.display = 'block';
+        document.getElementById('timer-bar').style.display = 'flex';
+
+        // Start Timer
+        startTimer();
+    }
+
+    function startTimer() {
+        const display = document.getElementById('time-display');
+        
+        timerInterval = setInterval(function () {
+            let minutes = parseInt(timeRemaining / 60, 10);
+            let seconds = parseInt(timeRemaining % 60, 10);
+
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+
+            display.textContent = minutes + ":" + seconds;
+
+            if (--timeRemaining < 0) {
+                clearInterval(timerInterval);
+                alert("Time is up! Submitting exam automatically.");
+                submitExam();
+            }
+        }, 1000);
+    }
+
+    function submitExam() {
+        clearInterval(timerInterval);
+        
+        const form = document.getElementById('exam-form');
+        const formData = new FormData(form);
+        
+        let score = 0;
+        const totalAutoMarks = 35; 
+        const reportData = [];
+
+        // Grade Q1 to Q20 and Q31 to Q35 (Exact Matches)
+        const exactMatchQuestions = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10',
+                                     'q11','q12','q13','q14','q15','q16','q17','q18','q19','q20',
+                                     'q31','q32','q33','q34','q35'];
+        
+        exactMatchQuestions.forEach(q => {
+            const userAnswer = formData.get(q) || "";
+            const isCorrect = userAnswer === answerKey[q];
+            if (isCorrect) score++;
+            reportData.push({
+                question: q.toUpperCase(),
+                studentAnswer: userAnswer,
+                correctAnswer: answerKey[q],
+                status: isCorrect ? "Correct" : "Incorrect",
+                marks: isCorrect ? "1/1" : "0/1"
+            });
+        });
+
+        // Grade Q21 to Q30 (Text arrays, case insensitive)
+        const textMatchQuestions = ['q21','q22','q23','q24','q25','q26','q27','q28','q29','q30'];
+        textMatchQuestions.forEach(q => {
+            let userAnswer = (formData.get(q) || "").trim().toLowerCase();
+            const correctArr = answerKey[q];
+            const isCorrect = correctArr.includes(userAnswer);
+            if(isCorrect) score++;
+            
+            reportData.push({
+                question: q.toUpperCase(),
+                studentAnswer: formData.get(q) || "",
+                correctAnswer: correctArr.join(" or "),
+                status: isCorrect ? "Correct" : "Incorrect",
+                marks: isCorrect ? "1/1" : "0/1"
+            });
+        });
+
+        // Sort report data logically by question number
+        reportData.sort((a,b) => parseInt(a.question.substring(1)) - parseInt(b.question.substring(1)));
+
+        // Manual Review Questions (36-40 and Writing)
+        const manualQuestions = ['q36','q37','q38','q39','q40'];
+        manualQuestions.forEach(q => {
+            reportData.push({
+                question: q.toUpperCase(),
+                studentAnswer: formData.get(q) || "",
+                correctAnswer: "Manual Grading Required",
+                status: "Pending",
+                marks: "? / 1"
+            });
+        });
+
+        reportData.push({
+            question: "WRITING (" + formData.get('writingTaskChoice') + ")",
+            studentAnswer: formData.get('writingResponse') || "",
+            correctAnswer: "Manual Grading Required (Rubric: Content 4, Org 2, Lang 2, Tone 2)",
+            status: "Pending",
+            marks: "? / 10"
+        });
+
+        // Build Visual & Export UI
+        buildReport(score, totalAutoMarks, reportData);
+    }
+
+    function buildReport(score, totalMarks, reportData) {
+        document.getElementById('timer-bar').style.display = 'none';
+        document.getElementById('exam-container').style.display = 'none';
+        document.getElementById('report-area').style.display = 'block';
+
+        document.getElementById('auto-score').textContent = score;
+
+        // Populate header details
+        const name = document.getElementById('disp-name').value;
+        const cls = document.getElementById('disp-class').value;
+        const no = document.getElementById('disp-no').value;
+        const date = document.getElementById('disp-date').value;
+
+        document.getElementById('report-candidate-details').innerHTML = `
+            <div><strong>Name:</strong> ${name}</div>
+            <div><strong>Class/Section:</strong> ${cls}</div>
+            <div><strong>Candidate No:</strong> ${no}</div>
+            <div><strong>Date:</strong> ${date}</div>
+        `;
+
+        // Build Table
+        let tableHtml = `
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Your Answer</th>
+                        <th>Correct Answer</th>
+                        <th>Status</th>
+                        <th>Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        reportData.forEach(item => {
+            let statusClass = "";
+            if(item.status === "Correct") statusClass = "status-correct";
+            if(item.status === "Incorrect") statusClass = "status-incorrect";
+            if(item.status === "Pending") statusClass = "status-manual";
+
+            tableHtml += `
+                <tr>
+                    <td><strong>${item.question}</strong></td>
+                    <td>${escapeHtml(item.studentAnswer)}</td>
+                    <td>${item.correctAnswer}</td>
+                    <td class="${statusClass}">${item.status}</td>
+                    <td>${item.marks}</td>
+                </tr>
+            `;
+        });
+
+        tableHtml += `</tbody></table>`;
+        document.getElementById('visual-table-container').innerHTML = tableHtml;
+
+        // Build Word-Compatible HTML string inside hidden div
+        const wordHtml = `
+            <div style="font-family: 'Times New Roman', serif;">
+                <h1 style="color: #9e0000; text-align:center;">Grade 9 Health Education — Unit 1 Exam Report</h1>
+                <hr>
+                <p><strong>Name:</strong> ${name}</p>
+                <p><strong>Class/Section:</strong> ${cls}</p>
+                <p><strong>Candidate No:</strong> ${no}</p>
+                <p><strong>Date:</strong> ${date}</p>
+                <h2 style="color: #9e0000;">Automatic Score: ${score} / ${totalMarks}</h2>
+                <p><em>+ 15 Marks Pending Manual Review</em></p>
+                <br>
+                <table border="1" cellpadding="5" cellspacing="0" style="width:100%; border-collapse:collapse; border: 1px solid #000;">
+                    <tr style="background-color: #9e0000; color: #ffffff;">
+                        <th>Item</th>
+                        <th>Student Answer</th>
+                        <th>Correct Answer</th>
+                        <th>Marks</th>
+                    </tr>
+                    ${reportData.map(item => `
+                        <tr>
+                            <td><strong>${item.question}</strong></td>
+                            <td>${escapeHtml(item.studentAnswer).replace(/\n/g, '<br>')}</td>
+                            <td>${item.correctAnswer}</td>
+                            <td>${item.marks}</td>
+                        </tr>
+                    `).join('')}
+                </table>
+                <br>
+                <p style="text-align:center; font-size: 12px; color: #555;">Generated Automatically via Examination Portal</p>
+            </div>
+        `;
+
+        document.getElementById('word-export-content').innerHTML = wordHtml;
+        window.scrollTo(0,0);
+    }
+
+    function escapeHtml(text) {
+        if (!text) return "";
+        return text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    function exportToWord(elementId, filename = '') {
+        const preHtml = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Export HTML To Doc</title></head><body>";
+        const postHtml = "</body></html>";
+        const html = preHtml + document.getElementById(elementId).innerHTML + postHtml;
+
+        const blob = new Blob(['\ufeff', html], {
+            type: 'application/msword'
+        });
+
+        const downloadLink = document.createElement("a");
+        document.body.appendChild(downloadLink);
+
+        if (navigator.msSaveOrOpenBlob) {
+            navigator.msSaveOrOpenBlob(blob, filename + '.doc');
+        } else {
+            downloadLink.href = URL.createObjectURL(blob);
+            downloadLink.download = filename + '.doc';
+            downloadLink.click();
+        }
+        document.body.removeChild(downloadLink);
+    }
+</script>
+
+</body>
+</html>
